@@ -90,6 +90,18 @@
     .ends { display: flex; justify-content: space-between; margin-top: 6px; font-size: 12.5px; color: var(--ink-60); }
 
     /* 항목별 평가 */
+    .ev-set + .ev-set { margin-top: 30px; padding-top: 26px; border-top: 1px solid var(--line); }
+    .ev-title { display: none; font-size: 17px; font-weight: 800; color: var(--indigo); margin-bottom: 14px; }
+    .multi .ev-title { display: block; }
+    .ev-set:first-child .ev-title { margin-top: 26px; }
+    .ev-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 24px 0 34px; }
+    .ev-add { flex: 1 1 200px; padding: 14px 16px; border: 1.5px dashed var(--lavender); border-radius: var(--radius-sm); background: #fff;
+      color: var(--indigo); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+    .ev-add:hover { background: var(--lavender-50); }
+    .ev-remove { padding: 10px 6px; border: 0; background: none; color: var(--ink-60); font: inherit; font-size: 14px;
+      text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+    .ev-add:focus-visible, .ev-remove:focus-visible { outline: 2px solid var(--indigo); outline-offset: 2px; }
+    .ev-add[hidden], .ev-remove[hidden] { display: none; }
     .aspect-head { display: flex; justify-content: flex-end; margin-top: 14px; padding-bottom: 6px; }
     .aspect-head div { width: 206px; display: flex; justify-content: space-between; font-size: 12px; color: var(--ink-60); }
     .aspect { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); }
@@ -282,39 +294,12 @@
           <h2>적정 가격</h2>
           <p class="lead">정식 가격을 정하는 데 참고합니다. 사진 전송 서비스 1회 행사 기준, VAT 별도 금액으로 답해 주세요.</p>
 
-          <fieldset data-required="행사규모">
-            <legend>이번 행사의 참가자 규모는 어느 정도였나요?<span class="req">*</span></legend>
-            <div class="choices two">
-              <label><input type="radio" name="행사규모" value="150명 이하" /><span>150명 이하</span></label>
-              <label><input type="radio" name="행사규모" value="151~300명" /><span>151~300명</span></label>
-              <label><input type="radio" name="행사규모" value="301~500명" /><span>301~500명</span></label>
-              <label><input type="radio" name="행사규모" value="500명 초과" /><span>500명 초과</span></label>
-            </div>
-            <p class="err">행사 규모를 선택해 주세요.</p>
-          </fieldset>
-
-          <fieldset data-required="전송대상">
-            <legend>이번 행사에서 실제 사진 전송 대상(신청 인원)은 어느 정도였나요?<span class="req">*</span></legend>
-            <div class="choices two">
-              <label><input type="radio" name="전송대상" value="50명 이하" /><span>50명 이하</span></label>
-              <label><input type="radio" name="전송대상" value="51~150명" /><span>51~150명</span></label>
-              <label><input type="radio" name="전송대상" value="151~300명" /><span>151~300명</span></label>
-              <label><input type="radio" name="전송대상" value="300명 초과" /><span>300명 초과</span></label>
-            </div>
-            <p class="err">전송 대상 인원을 선택해 주세요.</p>
-          </fieldset>
-
-          <fieldset data-required="적정가">
-            <legend>이번과 동일한 전송 규모·조건으로 정식 도입할 경우, 적정하다고 보시는 금액대는 어느 수준인가요?<span class="req">*</span></legend>
-            <div class="choices">
-              <label><input type="radio" name="적정가" value="50만 원 미만" /><span>50만 원 미만</span></label>
-              <label><input type="radio" name="적정가" value="50~100만 원 미만" /><span>50~100만 원 미만</span></label>
-              <label><input type="radio" name="적정가" value="100~150만 원 미만" /><span>100~150만 원 미만</span></label>
-              <label><input type="radio" name="적정가" value="150~200만 원 미만" /><span>150~200만 원 미만</span></label>
-              <label><input type="radio" name="적정가" value="200만 원 이상" /><span>200만 원 이상</span></label>
-            </div>
-            <p class="err">적정 금액대를 선택해 주세요.</p>
-          </fieldset>
+          <!-- 행사별 묶음(행사명·참가자 규모·전송 대상·적정 금액대)은 스크립트가 만든다: EVENT_Q, MAX_EVENTS -->
+          <div id="events"></div>
+          <div class="ev-actions">
+            <button type="button" class="ev-add" id="evAdd">+ 다른 행사 추가</button>
+            <button type="button" class="ev-remove" id="evRemove" hidden>행사 삭제</button>
+          </div>
 
           <fieldset data-required="제안가반응">
             <legend>전송 인원 최대 100명(1회 일괄 발송) 기준 90만 원(VAT 별도)으로 제안받으신다면 어떻게 느끼실까요?<span class="req">*</span></legend>
@@ -357,8 +342,6 @@
           <fieldset>
             <label class="q-label" for="org">회사·기관명<span class="opt">선택</span></label>
             <input type="text" id="org" name="회사" maxlength="80" autocomplete="organization" placeholder="예: ○○컨벤션" />
-            <label class="q-label" for="evt" style="margin-top:18px">행사명<span class="opt">선택</span></label>
-            <input type="text" id="evt" name="행사" maxlength="120" placeholder="예: 2026 ○○ 컨퍼런스" />
           </fieldset>
 
           <fieldset data-required="후기인용">
@@ -417,7 +400,7 @@
     var KEY = "pixelair-survey-v1";
     try {
       var kq = new URLSearchParams(location.search);
-      var kv = [kq.get("company") || "", kq.get("event") || ""].join("|");
+      var kv = [kq.get("company") || ""].concat(kq.getAll("event")).join("|");
       if (kv !== "|") KEY += ":" + kv.slice(0, 200);
     } catch (e) {}
     var form = document.getElementById("survey");
@@ -489,19 +472,90 @@
         else el.value = v;
       });
     }
+    /* ---- 행사별 묶음 ----
+       한 응답에서 여러 행사에 대해 답할 수 있다. 행사 1의 칸 이름은 그대로(행사, 행사규모 …)이고
+       행사 2부터는 뒤에 #2, #3 …이 붙는다. 서버에는 행사 2 이후가 "추가행사" 목록으로 간다. */
+    var MAX_EVENTS = 3;   // 한 응답에서 답할 수 있는 행사 수. 늘리거나 줄일 때 이 숫자만 바꾼다 (서버는 10개까지 받는다).
+    var EVENT_FIELDS = ["행사", "행사규모", "전송대상", "적정가"];
+    var EVENT_Q = [
+      ["행사규모", "이 행사의 참가자 규모는 어느 정도였나요?", "two",
+        ["150명 이하", "151~300명", "301~500명", "500명 초과"], "행사 규모를 선택해 주세요."],
+      ["전송대상", "이 행사에서 실제 사진 전송 대상(신청 인원)은 어느 정도였나요?", "two",
+        ["50명 이하", "51~150명", "151~300명", "300명 초과"], "전송 대상 인원을 선택해 주세요."],
+      ["적정가", "이 행사와 동일한 전송 규모·조건으로 정식 도입할 경우, 적정하다고 보시는 금액대는 어느 수준인가요?", "",
+        ["50만 원 미만", "50~100만 원 미만", "100~150만 원 미만", "150~200만 원 미만", "200만 원 이상"], "적정 금액대를 선택해 주세요."]
+    ];
+    var eventsEl = document.getElementById("events");
+    var evAdd = document.getElementById("evAdd"), evRemove = document.getElementById("evRemove");
+    function fname(base, i) { return i === 1 ? base : base + "#" + i; }
+    function eventSetHTML(i) {
+      var h = '<div class="ev-set" data-ev="' + i + '"><h3 class="ev-title">행사 ' + i + '</h3>' +
+        '<fieldset data-ev-name="' + fname("행사", i) + '"><label class="q-label" for="evt' + i + '">행사명' +
+        '<span class="req">*</span><span class="opt">선택</span></label>' +
+        '<input type="text" id="evt' + i + '" name="' + fname("행사", i) + '" maxlength="120" placeholder="예: 2026 ○○ 컨퍼런스" />' +
+        '<p class="err">행사명을 적어 주세요.</p></fieldset>';
+      EVENT_Q.forEach(function (q) {
+        var n = fname(q[0], i);
+        h += '<fieldset data-required="' + n + '"><legend>' + q[1] + '<span class="req">*</span></legend>' +
+          '<div class="choices' + (q[2] ? " " + q[2] : "") + '">' +
+          q[3].map(function (v) { return '<label><input type="radio" name="' + n + '" value="' + v + '" /><span>' + v + "</span></label>"; }).join("") +
+          '</div><p class="err">' + q[4] + "</p></fieldset>";
+      });
+      return h + "</div>";
+    }
+    var linkEvents = [];
+    try { linkEvents = new URLSearchParams(location.search).getAll("event").filter(Boolean); } catch (e) {}
+    var evCount = Math.min(MAX_EVENTS, Math.max(1, +state.evCount || 1, linkEvents.length));
+    function refreshEvents() {
+      var multi = evCount > 1;
+      eventsEl.classList.toggle("multi", multi);
+      evAdd.hidden = evCount >= MAX_EVENTS;
+      evRemove.hidden = !multi;
+      evRemove.textContent = "행사 " + evCount + " 삭제";
+      // 행사가 둘 이상이면 어느 행사인지 구분해야 하므로 행사명이 필수가 된다
+      [].forEach.call(eventsEl.querySelectorAll("fieldset[data-ev-name]"), function (fs) {
+        if (multi) fs.setAttribute("data-required", fs.getAttribute("data-ev-name"));
+        else { fs.removeAttribute("data-required"); fs.classList.remove("invalid"); }
+        fs.querySelector(".req").style.display = multi ? "" : "none";
+        fs.querySelector(".opt").style.display = multi ? "none" : "";
+      });
+    }
+    (function () { var h = ""; for (var i = 1; i <= evCount; i++) h += eventSetHTML(i); eventsEl.innerHTML = h; })();
+    refreshEvents();
+    evAdd.addEventListener("click", function () {
+      if (evCount >= MAX_EVENTS) return;
+      evCount++; eventsEl.insertAdjacentHTML("beforeend", eventSetHTML(evCount));
+      state.evCount = evCount; persist(); refreshEvents();
+      var set = eventsEl.lastElementChild; set.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    evRemove.addEventListener("click", function () {
+      if (evCount <= 1) return;
+      eventsEl.removeChild(eventsEl.lastElementChild); evCount--;
+      state.evCount = evCount; state.answers = collect(); persist(); refreshEvents();
+    });
+
     restore(state.answers || {});
 
-    /* 링크로 회사·행사명 미리 채우기: survey.html?company=회사명&event=행사명 */
+    /* 링크로 회사·행사명 미리 채우기: survey.html?company=회사명&event=행사명 (행사가 여럿이면 &event=… 를 반복) */
     try {
       var qs = new URLSearchParams(location.search);
-      var ev = qs.get("event"), co = qs.get("company");
-      if (ev && !form.elements["행사"].value) form.elements["행사"].value = ev.slice(0, 120);
+      var co = qs.get("company");
+      linkEvents.slice(0, evCount).forEach(function (ev, k) {
+        var el = form.elements[fname("행사", k + 1)];
+        if (el && !el.value) el.value = ev.slice(0, 120);
+      });
       if (co && !form.elements["회사"].value) form.elements["회사"].value = co.slice(0, 80);
     } catch (e) {}
 
     /* ---- 서버 저장 (같은 응답 ID는 같은 행을 갱신) ---- */
     function send(status) {
       var payload = collect();
+      var extra = [];
+      for (var i = 2; i <= evCount; i++) {
+        var o = {}; EVENT_FIELDS.forEach(function (b) { o[b] = payload[fname(b, i)] || ""; }); extra.push(o);
+      }
+      Object.keys(payload).forEach(function (k) { if (k.indexOf("#") > 0) delete payload[k]; });
+      payload["추가행사"] = extra;
       payload.id = state.id;
       payload["상태"] = status;
       payload["진행단계"] = current + "/" + TOTAL;
