@@ -67,16 +67,7 @@
     .choices.nps span { min-height: 54px; padding: 0; font-size: 16px; border-radius: 9px; }
     .choices.two span { font-size: 14.5px; padding: 10px 12px; }
     /* 고른 상태: 목록형 보기는 연한 라벤더, 숫자 척도는 진한 인디고 */
-    .choices input:checked + span { border-color: var(--lavender); background: var(--lavender-50); color: var(--indigo); font-weight: 600; }
-    /* 고른 보기에 로고의 뷰파인더 모서리가 잡힌다 — 이 화면에서 유일하게 힘을 준 장치 */
-    .choices:not(.scale):not(.nps) input:checked + span::after { content: ""; position: absolute; inset: -1.5px;
-      border: 2.5px solid var(--indigo); border-radius: inherit; pointer-events: none; --c: 16px;
-      -webkit-mask: linear-gradient(#000 0 0) 0 0 / var(--c) var(--c) no-repeat, linear-gradient(#000 0 0) 100% 0 / var(--c) var(--c) no-repeat,
-        linear-gradient(#000 0 0) 0 100% / var(--c) var(--c) no-repeat, linear-gradient(#000 0 0) 100% 100% / var(--c) var(--c) no-repeat;
-      mask: linear-gradient(#000 0 0) 0 0 / var(--c) var(--c) no-repeat, linear-gradient(#000 0 0) 100% 0 / var(--c) var(--c) no-repeat,
-        linear-gradient(#000 0 0) 0 100% / var(--c) var(--c) no-repeat, linear-gradient(#000 0 0) 100% 100% / var(--c) var(--c) no-repeat;
-      animation: lock .18s ease-out; }
-    @keyframes lock { from { inset: -7px; opacity: 0; } to { inset: -1.5px; opacity: 1; } }
+    .choices input:checked + span { border-color: var(--lavender-50); background: var(--lavender-50); color: var(--indigo); font-weight: 600; }
     .choices.scale input:checked + span, .choices.nps input:checked + span { border-color: var(--indigo); background: var(--indigo); color: #fff; }
     /* 목록형 보기의 표시: 단일 선택은 동그라미, 복수 선택은 네모 */
     .choices:not(.scale):not(.nps) span::before { content: ""; flex: none; width: 18px; height: 18px; margin-right: 10px;
@@ -160,7 +151,7 @@
       .choices.two { grid-template-columns: 1fr; }
       .wrap { padding-inline: 16px; }
     }
-    @media (prefers-reduced-motion: reduce) { .sv-step.on, .choices input:checked + span::after { animation: none !important; } }
+    @media (prefers-reduced-motion: reduce) { .sv-step.on { animation: none !important; } }
   </style>
 </head>
 <body>
